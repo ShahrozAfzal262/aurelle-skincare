@@ -1,0 +1,18 @@
+.consult {
+  background: #fff;
+  padding: 3rem 1.5rem;
+}
+
+.consult__video {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .consult {
+    padding: 2rem 0;
+  }
+}

@@ -1,0 +1,218 @@
+.pmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.pmodal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(36, 25, 20, 0.45);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.25s ease;
+}
+
+.pmodal__panel {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: calc(100vh - 3rem);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  animation: popIn 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.pmodal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.pmodal__image {
+  background: #f4ebe0;
+  min-height: 420px;
+}
+
+.pmodal__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pmodal__info {
+  padding: 2.5rem 2.25rem 2rem;
+}
+
+.pmodal__category {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.pmodal__name {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.3rem;
+  line-height: 1.05;
+}
+
+.pmodal__tagline {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.pmodal__rating {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pmodal__stars {
+  color: var(--clay);
+  margin-right: 0.4rem;
+  letter-spacing: 0.1em;
+}
+
+.pmodal__price {
+  margin-top: 1rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.pmodal__desc {
+  margin-top: 0.8rem;
+  line-height: 1.65;
+  color: #4a3d35;
+  font-size: 0.95rem;
+}
+
+.pmodal__block {
+  margin-top: 1.4rem;
+}
+
+.pmodal__label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pmodal__sizes {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pmodal__size {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #d9cfc4;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.pmodal__size.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.pmodal__ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pmodal__ingredients li {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #f4ebe0;
+  font-size: 0.8rem;
+}
+
+.pmodal__buy {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9cfc4;
+}
+
+.qty button {
+  width: 38px;
+  height: 100%;
+  min-height: 38px;
+  font-size: 1.1rem;
+}
+
+.qty span {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.pmodal__add {
+  flex: 1;
+  padding: 1rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.pmodal__add:hover {
+  background: #4a3329;
+}
+
+.pmodal__note {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+@media (max-width: 760px) {
+  .pmodal {
+    padding: 0;
+    place-items: end stretch;
+  }
+
+  .pmodal__panel {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+  }
+
+  .pmodal__image {
+    min-height: 260px;
+    height: 260px;
+  }
+
+  .pmodal__info {
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+}
